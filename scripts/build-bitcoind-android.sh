@@ -59,8 +59,8 @@ cmake -S . -B "${BUILD_DIR}" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=26 \
   -DBoost_DIR="${BOOST_DIR}" \
-  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \\
-  -DCMAKE_CXX_FLAGS="-I${BOOST_MULTI_INDEX_DIR}/include" \\
+  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \
+  -DCMAKE_CXX_FLAGS="-I${BOOST_MULTI_INDEX_DIR}/include" \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_STANDARD=20 \
   -DBUILD_DAEMON=ON \
