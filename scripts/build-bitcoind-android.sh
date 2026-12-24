@@ -26,25 +26,16 @@ for required in "${CMAKE_TOOLCHAIN}" "${LLVM_BIN}/llvm-readelf"; do
   fi
 done
 
-echo "== Download and verify Boost ${BOOST_VERSION} (headers only) =="
-curl --fail --location --retry 3 --output "${BOOST_ARCHIVE}" \
-  "https://github.com/boostorg/boost/releases/download/boost-${BOOST_VERSION}/boost-${BOOST_VERSION}-cmake.tar.gz"
-echo "${BOOST_SHA256}  ${BOOST_ARCHIVE}" | sha256sum --check
-mkdir -p "${BOOST_SRC}"
-tar -xzf "${BOOST_ARCHIVE}" -C "${BOOST_SRC}" --strip-components=1
-cmake -S "${BOOST_SRC}" -B "${BOOST_BUILD}" \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_INSTALL_PREFIX="${BOOST_PREFIX}" \
-  -DBOOST_INCLUDE_LIBRARIES="multi_index;test" \
-  -DBOOST_TEST_HEADERS_ONLY=ON \
-  -DBOOST_ENABLE_MPI=OFF \
-  -DBOOST_ENABLE_PYTHON=OFF \
-  -DBOOST_INSTALL_LAYOUT=system \
-  -DBUILD_TESTING=OFF \
-  -DCMAKE_DISABLE_FIND_PACKAGE_ICU=ON \
-  -DCMAKE_INSTALL_INCLUDEDIR=boost/include
-cmake --build "${BOOST_BUILD}" --parallel 2
-cmake --install "${BOOST_BUILD}"
+echo "== Install host Boost headers and CMake package metadata =="
+sudo apt-get update
+sudo apt-get install --yes --no-install-recommends libboost-dev
+BOOST_CONFIG="$(find /usr -name BoostConfig.cmake -print -quit)"
+if [[ -z "${BOOST_CONFIG}" ]]; then
+  echo "BoostConfig.cmake not found after installing libboost-dev" >&2
+  exit 1
+fi
+BOOST_DIR="$(dirname "${BOOST_CONFIG}")"
+echo "Using header-only Boost package metadata: ${BOOST_DIR}"
 
 echo "== Checkout pinned Bitcoin Core ${CORE_REF} =="
 git clone --depth 1 --branch "${CORE_REF}" https://github.com/bitcoin/bitcoin.git "${CORE_DIR}"
@@ -61,7 +52,7 @@ cmake -S . -B "${BUILD_DIR}" \
   -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN}" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=26 \
-  -DBoost_ROOT="${BOOST_PREFIX}" \
+  -DBoost_DIR="${BOOST_DIR}" \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_STANDARD=20 \
   -DBUILD_DAEMON=ON \
