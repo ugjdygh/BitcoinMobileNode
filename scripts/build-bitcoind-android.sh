@@ -37,6 +37,12 @@ BOOST_HEADERS_DIR="$(dirname "${BOOST_HEADERS_CONFIG}")"
 echo "Using Boost package metadata: ${BOOST_DIR}"
 echo "Using Boost headers component metadata: ${BOOST_HEADERS_DIR}"
 
+echo "== Fetch pinned Boost.MultiIndex headers =="
+BOOST_MULTI_INDEX_DIR="${ROOT}/boost-multi-index-1.83.0"
+git clone --depth 1 --branch boost-1.83.0 https://github.com/boostorg/multi_index.git "${BOOST_MULTI_INDEX_DIR}"
+test -s "${BOOST_MULTI_INDEX_DIR}/include/boost/multi_index/hashed_index.hpp"
+echo "Using Boost.MultiIndex headers from ${BOOST_MULTI_INDEX_DIR}/include"
+
 echo "== Checkout pinned Bitcoin Core ${CORE_REF} =="
 git clone --depth 1 --branch "${CORE_REF}" https://github.com/bitcoin/bitcoin.git "${CORE_DIR}"
 cd "${CORE_DIR}"
@@ -53,7 +59,8 @@ cmake -S . -B "${BUILD_DIR}" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=26 \
   -DBoost_DIR="${BOOST_DIR}" \
-  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \
+  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \\
+  -DCMAKE_CXX_FLAGS="-I${BOOST_MULTI_INDEX_DIR}/include" \\
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_STANDARD=20 \
   -DBUILD_DAEMON=ON \
