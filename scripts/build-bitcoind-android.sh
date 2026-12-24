@@ -52,8 +52,8 @@ cmake -S . -B "${BUILD_DIR}" \
   -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN}" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=26 \
-  -DBoost_DIR="${BOOST_DIR}" \\
-  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \\
+  -DBoost_DIR="${BOOST_DIR}" \
+  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_STANDARD=20 \
   -DBUILD_DAEMON=ON \
