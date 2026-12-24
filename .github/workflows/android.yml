@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,6 +55,17 @@ jobs:
 
       - name: Build Bitcoin Core v32.1 libsecp256k1 for Android ARM64
         run: bash scripts/build-secp256k1-android.sh
+
+      - name: Cross-compile Bitcoin Core v32.1 bitcoind for Android ARM64
+        run: bash scripts/build-bitcoind-android.sh
+
+      - name: Upload Android ARM64 bitcoind
+        uses: actions/upload-artifact@v4
+        with:
+          name: BitcoinCore-v32.1-bitcoind-android-arm64
+          path: ${{ runner.temp }}/bitcoin-core-bitcoind-android/bin/bitcoind
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload Android ARM64 libsecp256k1
         uses: actions/upload-artifact@v4
