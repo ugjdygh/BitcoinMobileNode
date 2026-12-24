@@ -3,10 +3,11 @@
     <string name="app_name">比特币移动节点</string>
     <string name="app_title">比特币移动节点</string>
     <string name="platform">Android ARM64 · 比特币主网目标</string>
-    <string name="switch_language">切换语言 / Switch language</string>
+    <string name="switch_language">切换语言</string>
     <string name="engine_title">节点引擎</string>
     <string name="engine_status">尚未安装。本版本尚未集成 Bitcoin Core 节点程序。</string>
     <string name="native_test_title">Android 原生兼容性测试</string>
+    <string name="native_test_ok">原生库加载成功。设备架构：%1$s。</string>
     <string name="native_test_failed">原生测试失败：%1$s</string>
     <string name="profile_title">计划中的节点配置</string>
     <string name="profile_details">网络：比特币主网\n验证：完整共识验证\n存储：裁剪模式，目标 10 GiB\n钱包：首个版本暂不启用\nRPC：仅限本机访问</string>
