@@ -5,14 +5,8 @@ set -euo pipefail
 # This is an experimental Android port build, not an upstream-supported target.
 CORE_REF="v32.1"
 CORE_COMMIT="f0de87f040621468b956f01f526a43a010310501"
-BOOST_VERSION="1.91.0-1"
-BOOST_SHA256="8a82bd11a720c70923806c36ee5c26dbd2d630c1eaa1d8fad9a7bd5529908a26"
 ROOT="${RUNNER_TEMP:-/tmp}"
 CORE_DIR="${ROOT}/bitcoin-core-daemon-android-${CORE_REF}"
-BOOST_ARCHIVE="${ROOT}/boost-${BOOST_VERSION}-cmake.tar.gz"
-BOOST_SRC="${ROOT}/boost-${BOOST_VERSION}-src"
-BOOST_BUILD="${ROOT}/boost-${BOOST_VERSION}-host-build"
-BOOST_PREFIX="${ROOT}/boost-${BOOST_VERSION}-host-install"
 BUILD_DIR="${ROOT}/bitcoin-core-bitcoind-android"
 NDK_VERSION="27.2.12479018"
 NDK_ROOT="${ANDROID_HOME}/ndk/${NDK_VERSION}"
@@ -28,14 +22,20 @@ done
 
 echo "== Install host Boost headers and CMake package metadata =="
 sudo apt-get update
-sudo apt-get install --yes --no-install-recommends libboost-dev
-BOOST_CONFIG="$(find /usr -name BoostConfig.cmake -print -quit)"
-if [[ -z "${BOOST_CONFIG}" ]]; then
-  echo "BoostConfig.cmake not found after installing libboost-dev" >&2
+sudo apt-get install --yes --no-install-recommends libboost-dev libboost1.83-dev
+BOOST_CONFIG="$(find /usr -path '*/cmake/Boost-*/BoostConfig.cmake' -print -quit)"
+BOOST_HEADERS_CONFIG="$(find /usr -path '*/cmake/boost_headers-*/boost_headers-config.cmake' -print -quit)"
+if [[ -z "${BOOST_CONFIG}" || -z "${BOOST_HEADERS_CONFIG}" ]]; then
+  echo "Boost CMake package metadata is incomplete." >&2
+  echo "BoostConfig.cmake: ${BOOST_CONFIG:-missing}" >&2
+  echo "boost_headers-config.cmake: ${BOOST_HEADERS_CONFIG:-missing}" >&2
+  dpkg -L libboost1.83-dev | grep -E 'BoostConfig|boost_headers' || true
   exit 1
 fi
 BOOST_DIR="$(dirname "${BOOST_CONFIG}")"
-echo "Using header-only Boost package metadata: ${BOOST_DIR}"
+BOOST_HEADERS_DIR="$(dirname "${BOOST_HEADERS_CONFIG}")"
+echo "Using Boost package metadata: ${BOOST_DIR}"
+echo "Using Boost headers component metadata: ${BOOST_HEADERS_DIR}"
 
 echo "== Checkout pinned Bitcoin Core ${CORE_REF} =="
 git clone --depth 1 --branch "${CORE_REF}" https://github.com/bitcoin/bitcoin.git "${CORE_DIR}"
@@ -52,7 +52,8 @@ cmake -S . -B "${BUILD_DIR}" \
   -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN}" \
   -DANDROID_ABI=arm64-v8a \
   -DANDROID_PLATFORM=26 \
-  -DBoost_DIR="${BOOST_DIR}" \
+  -DBoost_DIR="${BOOST_DIR}" \\
+  -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \\
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_STANDARD=20 \
   -DBUILD_DAEMON=ON \
