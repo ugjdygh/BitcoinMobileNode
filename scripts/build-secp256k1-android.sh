@@ -3,7 +3,7 @@ set -euo pipefail
 
 CORE_REF="v32.1"
 CORE_COMMIT="f0de87f040621468b956f01f526a43a010310501"
-CORE_DIR="${RUNNER_TEMP:-/tmp}/bitcoin-core-${CORE_REF}"
+CORE_DIR="${RUNNER_TEMP:-/tmp}/bitcoin-core-secp256k1-${CORE_REF}"
 BUILD_DIR="${RUNNER_TEMP:-/tmp}/bitcoin-core-secp256k1-android"
 NDK_VERSION="27.2.12479018"
 NDK_ROOT="${ANDROID_HOME}/ndk/${NDK_VERSION}"
