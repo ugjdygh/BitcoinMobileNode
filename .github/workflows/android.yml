@@ -2,7 +2,7 @@ name: Android ARM64 APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "feature/**" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,19 +27,53 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Install pinned Android NDK and CMake
+        run: sdkmanager --install "ndk;27.2.12479018" "cmake;3.22.1"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
 
-      - name: Build debug APK
+      - name: Build debug APK with Android native library
         run: gradle --no-daemon :app:assembleDebug
 
-      - name: Verify APK exists and inspect package
+      - name: Verify APK and native ARM64 library
         run: |
-          test -s app/build/outputs/apk/debug/app-debug.apk
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
-          file app/build/outputs/apk/debug/app-debug.apk
+          set -euo pipefail
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          ls -lh "$APK"
+          file "$APK"
+          unzip -l "$APK" | grep 'lib/arm64-v8a/libbionic_probe.so'
+          unzip -p "$APK" lib/arm64-v8a/libbionic_probe.so > /tmp/libbionic_probe.so
+          file /tmp/libbionic_probe.so
+          readelf -h /tmp/libbionic_probe.so | grep -E 'Class:|Machine:'
+
+      - name: Compile Bitcoin Core v32.1 source units for Android Bionic
+        run: bash scripts/check-bitcoin-core-bionic.sh
+
+      - name: Build Bitcoin Core v32.1 libsecp256k1 for Android ARM64
+        run: bash scripts/build-secp256k1-android.sh
+
+      - name: Cross-compile Bitcoin Core v32.1 bitcoind for Android ARM64
+        run: bash scripts/build-bitcoind-android.sh
+
+      - name: Upload Android ARM64 bitcoind
+        uses: actions/upload-artifact@v4
+        with:
+          name: BitcoinCore-v32.1-bitcoind-android-arm64
+          path: ${{ runner.temp }}/bitcoin-core-bitcoind-android/bin/bitcoind
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Android ARM64 libsecp256k1
+        uses: actions/upload-artifact@v4
+        with:
+          name: BitcoinCore-v32.1-libsecp256k1-android-arm64
+          path: ${{ runner.temp }}/bitcoin-core-secp256k1-android/lib/libsecp256k1.a
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bitcoin Mobile Node</string>
+    <string name="app_title">BITCOIN MOBILE NODE</string>
+    <string name="platform">Android ARM64 · Bitcoin Mainnet target</string>
+    <string name="switch_language">Switch language</string>
+    <string name="engine_title">Node engine</string>
+    <string name="engine_status">Not installed. The Bitcoin Core daemon is not yet included in this build.</string>
+    <string name="native_test_title">Android native compatibility test</string>
+    <string name="native_test_ok">Native library loaded successfully. ABI: %1$s.</string>
+    <string name="native_test_failed">Native test failed: %1$s</string>
+    <string name="profile_title">Planned node profile</string>
+    <string name="profile_details">Network: Bitcoin mainnet\nValidation: full consensus validation\nStorage: pruned, target 10 GiB\nWallet: disabled for the first release\nRPC: localhost only</string>
+    <string name="current_status_title">Current status</string>
+    <string name="current_status">This build includes a small ARM64 native library linked against Android Bionic. It verifies that the NDK native code loads in the app. It is not Bitcoin Core and does not connect to the Bitcoin network, download blocks, validate transactions, or provide RPC.</string>
+    <string name="next_steps_title">Next engineering steps</string>
+    <string name="next_steps">Use the verified Android NDK/Bionic toolchain as the base for a dedicated Bitcoin Core port. Upstream Bitcoin Core currently documents glibc as a runtime dependency, so Android requires compatibility work; a Linux binary cannot be substituted.</string>
+</resources>

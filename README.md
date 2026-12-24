@@ -2,7 +2,7 @@
 
 An Android ARM64 project targeting a real Bitcoin mainnet full-validation, pruned node.
 
-## First target profile
+## Target profile
 
 - Android ABI: `arm64-v8a`
 - Network: Bitcoin mainnet
@@ -11,11 +11,15 @@ An Android ARM64 project targeting a real Bitcoin mainnet full-validation, prune
 - Wallet: disabled initially
 - RPC: localhost only
 
-**Important:** pruning reduces retained disk usage; it does not eliminate the initial download and validation of historical blocks. A phone must remain powered, cooled, connected, and allowed to run for extended periods during initial synchronization.
+Pruning reduces retained disk usage; it does not eliminate the initial download and validation of historical blocks. A phone must remain powered, cooled, connected, and allowed to run for extended periods during initial synchronization.
+
+## Languages
+
+The app provides Simplified Chinese and English resources. It follows the Android system language by default and includes an in-app language switch.
 
 ## Build APK on GitHub
 
-Every push to `main` runs the Android workflow. You can also open the **Actions** tab and run **Android ARM64 APK** manually.
+Pushes to `main` and `feature/**` run the Android workflow. You can also open the **Actions** tab and run **Android ARM64 APK** manually.
 
 After a successful run:
 1. Open the completed workflow run.
@@ -23,15 +27,15 @@ After a successful run:
 3. Download `BitcoinMobileNode-debug-arm64`.
 4. Extract the APK and install it on the Android device.
 
-The debug APK targets ARM64. It is currently an application scaffold, not a functioning Bitcoin node.
+## Current engineering milestone
 
-## Current milestone
+The APK now includes an Android NDK-built ARM64 JNI library linked against Bionic. CI verifies that the shared library is packaged and has an ARM64 ELF header. The app calls it and displays runtime information.
 
-This first commit establishes the Android project and cloud APK build. The app deliberately reports that the native node engine is not installed. It does not fake synchronization or claim to validate blocks.
+**This native probe is not Bitcoin Core.** It does not connect to Bitcoin peers, download blocks, validate transactions, prune chain data, or expose RPC.
 
-## Next milestone: native engine feasibility
+## Bitcoin Core integration gate
 
-Bitcoin Core does not publish an official Android build target. Its normal cross-compilation targets include Linux AArch64, not Android. We must validate a native Android NDK/Bionic build path before implementing node controls. See [Android native port notes](docs/ANDROID_NODE_PORT.md).
+Bitcoin Core's current dependency documentation lists glibc as a runtime dependency. Android uses Bionic, so the upstream Linux binary cannot be packaged as an Android executable. A maintained Android compatibility port is required before a secure mainnet node can be shipped. See [Android native port notes](docs/ANDROID_NODE_PORT.md).
 
 ## License
 
