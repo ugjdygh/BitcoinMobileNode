@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
 
         content.addView(label(getString(R.string.native_test_title), 17f, 0xFFFFFFFF.toInt(), true))
         val nativeResult = try {
-            nativeRuntimeInfo()
+            getString(R.string.native_test_ok, nativeRuntimeInfo())
         } catch (error: Throwable) {
             getString(R.string.native_test_failed, error.message ?: error.javaClass.simpleName)
         }
