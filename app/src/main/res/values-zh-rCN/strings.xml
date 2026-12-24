@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">比特币移动节点</string>
+    <string name="app_title">比特币移动节点</string>
+    <string name="platform">Android ARM64 · 比特币主网目标</string>
+    <string name="switch_language">切换语言 / Switch language</string>
+    <string name="engine_title">节点引擎</string>
+    <string name="engine_status">尚未安装。本版本尚未集成 Bitcoin Core 节点程序。</string>
+    <string name="native_test_title">Android 原生兼容性测试</string>
+    <string name="native_test_failed">原生测试失败：%1$s</string>
+    <string name="profile_title">计划中的节点配置</string>
+    <string name="profile_details">网络：比特币主网\n验证：完整共识验证\n存储：裁剪模式，目标 10 GiB\n钱包：首个版本暂不启用\nRPC：仅限本机访问</string>
+    <string name="current_status_title">当前状态</string>
+    <string name="current_status">本版本包含一个通过 Android Bionic 链接的 ARM64 原生测试库，用于验证 NDK 原生代码能否在 App 中加载。它不是 Bitcoin Core，也不会连接比特币网络、下载区块、验证交易或提供 RPC 接口。</string>
+    <string name="next_steps_title">下一步工程任务</string>
+    <string name="next_steps">以已验证的 Android NDK/Bionic 工具链为基础，开展专门的 Bitcoin Core Android 移植。Bitcoin Core 上游目前将 glibc 列为运行时依赖，因此 Android 需要兼容性移植工作，不能直接拿 Linux 二进制替代。</string>
+</resources>
