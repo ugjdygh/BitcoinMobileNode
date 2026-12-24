@@ -3,10 +3,11 @@
     <string name="app_name">Bitcoin Mobile Node</string>
     <string name="app_title">BITCOIN MOBILE NODE</string>
     <string name="platform">Android ARM64 · Bitcoin Mainnet target</string>
-    <string name="switch_language">切换语言 / Switch language</string>
+    <string name="switch_language">Switch language</string>
     <string name="engine_title">Node engine</string>
     <string name="engine_status">Not installed. The Bitcoin Core daemon is not yet included in this build.</string>
     <string name="native_test_title">Android native compatibility test</string>
+    <string name="native_test_ok">Native library loaded successfully. ABI: %1$s.</string>
     <string name="native_test_failed">Native test failed: %1$s</string>
     <string name="profile_title">Planned node profile</string>
     <string name="profile_details">Network: Bitcoin mainnet\nValidation: full consensus validation\nStorage: pruned, target 10 GiB\nWallet: disabled for the first release\nRPC: localhost only</string>
