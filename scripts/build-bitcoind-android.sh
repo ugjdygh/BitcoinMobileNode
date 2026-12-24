@@ -22,7 +22,7 @@ done
 
 echo "== Install host Boost headers and CMake package metadata =="
 sudo apt-get update
-sudo apt-get install --yes --no-install-recommends libboost-dev libboost1.83-dev
+sudo apt-get install --yes --no-install-recommends libboost-dev libboost1.83-dev libboost-all-dev
 BOOST_CONFIG="$(find /usr -path '*/cmake/Boost-*/BoostConfig.cmake' -print -quit)"
 BOOST_HEADERS_CONFIG="$(find /usr -path '*/cmake/boost_headers-*/boost_headers-config.cmake' -print -quit)"
 if [[ -z "${BOOST_CONFIG}" || -z "${BOOST_HEADERS_CONFIG}" ]]; then
