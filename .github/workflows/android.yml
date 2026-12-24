@@ -50,6 +50,9 @@ jobs:
           file /tmp/libbionic_probe.so
           readelf -h /tmp/libbionic_probe.so | grep -E 'Class:|Machine:'
 
+      - name: Compile Bitcoin Core v32.1 source units for Android Bionic
+        run: bash scripts/check-bitcoin-core-bionic.sh
+
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:
