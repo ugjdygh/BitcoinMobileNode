@@ -38,10 +38,15 @@ echo "Using Boost package metadata: ${BOOST_DIR}"
 echo "Using Boost headers component metadata: ${BOOST_HEADERS_DIR}"
 
 echo "== Fetch pinned Boost.MultiIndex headers =="
-BOOST_MULTI_INDEX_DIR="${ROOT}/boost-multi-index-1.83.0"
-git clone --depth 1 --branch boost-1.83.0 https://github.com/boostorg/multi_index.git "${BOOST_MULTI_INDEX_DIR}"
-test -s "${BOOST_MULTI_INDEX_DIR}/include/boost/multi_index/hashed_index.hpp"
-echo "Using Boost.MultiIndex headers from ${BOOST_MULTI_INDEX_DIR}/include"
+BOOST_ARCHIVE="${ROOT}/boost_1_83_0.tar.bz2"
+BOOST_SOURCE="${ROOT}/boost_1_83_0"
+curl --fail --location --retry 3 --output "${BOOST_ARCHIVE}" \
+  https://archives.boost.io/release/1.83.0/source/boost_1_83_0.tar.bz2
+echo "6478edfe2f3305127cffe8caf73ea0176c53769f4bf1585be237eb30798c3b8e  ${BOOST_ARCHIVE}" | sha256sum --check
+tar -xjf "${BOOST_ARCHIVE}" -C "${ROOT}"
+test -s "${BOOST_SOURCE}/boost/config.hpp"
+test -s "${BOOST_SOURCE}/boost/multi_index/hashed_index.hpp"
+echo "Using complete pinned Boost 1.83.0 headers from ${BOOST_SOURCE}"
 
 echo "== Checkout pinned Bitcoin Core ${CORE_REF} =="
 git clone --depth 1 --branch "${CORE_REF}" https://github.com/bitcoin/bitcoin.git "${CORE_DIR}"
@@ -60,7 +65,7 @@ cmake -S . -B "${BUILD_DIR}" \
   -DANDROID_PLATFORM=26 \
   -DBoost_DIR="${BOOST_DIR}" \
   -Dboost_headers_DIR="${BOOST_HEADERS_DIR}" \
-  -DCMAKE_CXX_FLAGS="-I${BOOST_MULTI_INDEX_DIR}/include" \
+  -DCMAKE_CXX_FLAGS="-I${BOOST_SOURCE}" \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_STANDARD=20 \
   -DBUILD_DAEMON=ON \
